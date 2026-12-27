@@ -6,8 +6,10 @@
 //! numbers and nothing else.
 
 mod books;
+mod reference;
 
 pub use books::{
     BOOK_COUNT, UnknownBook, book_name, book_osis, chapter_count, find_book, is_book,
     normalize_book,
 };
+pub use reference::{BadReference, Reference, Verse};
