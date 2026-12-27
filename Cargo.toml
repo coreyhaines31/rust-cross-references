@@ -1,0 +1,15 @@
+[package]
+name = "xref"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Looks up public-domain Treasury of Scripture Knowledge cross references for a Bible verse, references only"
+license = "MIT"
+repository = "https://github.com/coreyhaines31/rust-cross-references"
+readme = "README.md"
+keywords = ["bible", "cross-references", "tsk", "church"]
+categories = ["command-line-utilities"]
+exclude = ["/.github"]
+
+[dependencies]
+flate2 = "1"
