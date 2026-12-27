@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check the bundled data is the published file
+        run: echo "d9a56347f6b10d9044222a3d9d2f05aa84a716d38f81c4d7e1c441d2ce37696d  data/tsk.tsv.gz" | sha256sum -c -
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      - name: Build
+        run: cargo build --release
+
+      - name: CLI smoke test
+        run: sh tools/smoke.sh ./target/release/xref
